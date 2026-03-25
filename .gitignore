@@ -1,0 +1,46 @@
+## Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+## Env files (secrets)
+.env
+.env.*
+
+## Client / server folders
+/client/node_modules/
+/server/node_modules/
+/client/dist/
+/client/.vite/
+
+## Build outputs
+dist/
+build/
+
+## Logs
+logs/
+*.log
+.next/
+
+## Coverage
+coverage/
+.nyc_output/
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## IDE / editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+## Misc
+.cache/
+*.tgz
+debug.log*
