@@ -92,3 +92,6 @@ Pull requests welcome. Please open issues for bugs or feature requests.
 
 ## License
 MIT
+
+## CV blurb
+Built a full-stack Hospital Appointment System using React (Vite), Tailwind, Express, and MongoDB; implemented JWT authentication, role-based dashboards (admin/doctor/patient), real-time notifications with Socket.IO, email alerts, and Cloudinary image uploads.

@@ -1,6 +1,5 @@
 const express = require('express');
 const http = require('http');
-const { Server } = require('socket.io');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
@@ -13,21 +12,14 @@ dotenv.config();
 connectDB();
 
 const app = express();
-const server = http.createServer(app);
 
-const io = new Server(server, {
-  cors: {
-    origin: process.env.CLIENT_URL,
-    methods: ['GET', 'POST']
-  }
-});
-
-// Make io accessible in routes
-app.set('io', io);
+// Make io accessible in routes (disabled for Vercel)
+app.set('io', { emit: () => {} });
 
 // Middleware
 app.use(helmet());
 app.use(morgan('dev'));
+
 const allowedOrigins = [
   process.env.CLIENT_URL,
   'http://localhost:5173'
@@ -42,6 +34,7 @@ app.use(cors({
   },
   credentials: true
 }));
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -58,11 +51,13 @@ app.use('/api/admin', require('./routes/adminRoutes'));
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));
 
-// Socket.io
-require('./utils/socketHandler')(io);
-
-// Error handler (must be last)
+// Error handler
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// For local development
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+module.exports = app;

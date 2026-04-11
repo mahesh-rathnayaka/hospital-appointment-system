@@ -30,11 +30,13 @@ export default function PatientDashboard() {
 
   useEffect(() => {
     fetchAppointments();
-    const socket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000');
-    socket.on('appointment-updated', () => fetchAppointments());
-    return () => socket.disconnect();
+    // Socket disabled on Vercel serverless
+    if (import.meta.env.DEV) {
+      const socket = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000');
+      socket.on('appointment-updated', () => fetchAppointments());
+      return () => socket.disconnect();
+    }
   }, []);
-
   const cancel = async (id) => {
     try {
       await api.delete(`/appointments/${id}`);
